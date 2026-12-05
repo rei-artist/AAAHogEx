@@ -4297,7 +4297,7 @@ class HogeAI extends AIController {
 	}
 
 	function IsTooExpensive(cost) {
-		return HogeAI.GetQuarterlyIncome(4) < cost && HogeAI.GetUsableMoney() < cost;
+		return HogeAI.GetUsableMoney() < cost && HogeAI.GetQuarterlyIncome(4) < cost; // cheaper test first: this runs per bridge candidate in the pathfinders
 	}
 	
 	function HasIncome(money) {

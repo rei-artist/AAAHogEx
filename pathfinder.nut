@@ -1381,14 +1381,16 @@ class RailPathFinder
 		if((!AITile.IsBuildable(next) && !HogeAI.IsPurchasedLand(next)) || level > AITile.GetMaxHeight(next)
 				|| (isOutward && !AITile.IsBuildable(next + revDir))) {
 			for (local i = 2; i < this._max_bridge_length; i++) {
-				local bridge_list = AIBridgeList_Length(i + 1);
 				local checkTile = cur_node + (i-1) * dir;
 				if(!significant && (!AITile.IsBuildable(checkTile) || AITile.GetMaxHeight(checkTile) <= level - 2 /*|| AITile.GetMaxHeight(checkTile) == level平地に奇妙な橋が出現する*/)) {
 					significant = true;
 				}
-				local target = cur_node + i * dir;
-				if (significant && !bridge_list.IsEmpty() && RailPathFinder.BuildBridge(AIVehicle.VT_RAIL, bridge_list.Begin(), cur_node, target)) {
-					tiles.push([target, bridge_dir]);
+				if (significant) { // build the bridge list only once a bridge is worth considering
+					local target = cur_node + i * dir;
+					local bridge_list = AIBridgeList_Length(i + 1);
+					if (!bridge_list.IsEmpty() && RailPathFinder.BuildBridge(AIVehicle.VT_RAIL, bridge_list.Begin(), cur_node, target)) {
+						tiles.push([target, bridge_dir]);
+					}
 				}
 			}
 			if(_can_build_water && _IsBuildableSea(cur_node, next)) {
