@@ -76,8 +76,6 @@ Estimation <- {
 
 	function GetValue() {
 		local lostOpportunity = 0;
-		local usableMoney = HogeAI.Get().GetUsableMoney();
-		local yearlyIncome = HogeAI.Get().GetQuarterlyIncome(4);
 		if(isBidirectional) {
 			lostOpportunity = routeIncome / 2 * (cruiseDays + waitingInStationTime) / 365;
 			lostOpportunity += routeIncome / 2 * (cruiseDays * 2 + loadingTime + waitingInStationTime) / 365;
